@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep the imported storefront on TanStack Start with client-safe catalogue and reservation helpers in `src/lib/venora.ts`; this preserves the existing one-page design and allows reservation rules to be tested independently.
+- Use customer-initiated `wa.me` links for reservations and update requests; this flow intentionally does not send messages automatically or claim a confirmed booking.

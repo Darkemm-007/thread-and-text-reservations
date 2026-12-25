@@ -1,0 +1,54 @@
+{
+  "source": "uploaded static HTML",
+  "capabilities": [
+    {
+      "capability": "Appearance and static catalog",
+      "source": "HTML and inline CSS; eight sample products",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "Search, sorting, navigation and filters",
+      "source": "inline script",
+      "outcome": "repair",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "Shopping bag and checkout",
+      "source": "in-memory bag and placeholder alert",
+      "outcome": "replace placeholder with customer-sent WhatsApp reservation",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "Newsletter",
+      "source": "placeholder success alert; no email provider or stored subscribers",
+      "outcome": "Customer-approved WhatsApp updates request",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "Database, accounts and external providers",
+      "source": "none detected in supplied HTML",
+      "outcome": "not applicable",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "Jewelry and accessories",
+      "source": "User request",
+      "outcome": "Matching collection enquiry displays; decorative illustrations, no invented stock or prices",
+      "status": "verified",
+      "next_action": "Individual catalog items wait on owner-provided details"
+    },
+    {
+      "capability": "Recipient delivery verification",
+      "source": "WhatsApp handoff",
+      "outcome": "Browser verified correct number and encoded message with intercepted external navigation; no live message sent",
+      "status": "pending",
+      "next_action": "Owner sends one test reservation and confirms receipt on 0537537908"
+    }
+  ]
+}
