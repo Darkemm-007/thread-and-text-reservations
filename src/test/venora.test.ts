@@ -1,8 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { addToBag, filterProducts, subtotal, reservationMessage, reservationError, whatsappUrl, type BagLine, type ReservationDetails } from '@/lib/venora';
+import { addToBag, filterProducts, subtotal, reservationMessage, reservationError, whatsappUrl, sampleFinishingPieces, sampleEnquiryMessage, updatesMessage, type BagLine, type ReservationDetails } from '@/lib/venora';
 const details: ReservationDetails = { name: 'Ama', fulfilment: 'Delivery', location: 'Accra', notes: 'Please confirm the colour.' };
 const bag: BagLine[] = [{ productId: 1, qty: 2, size: 'M' }, { productId: 2, qty: 1, size: 'UK 12' }];
 describe('Clothing reservations', () => {
+  it('requests real stock for every fictional sample without claiming a reservation', () => {
+    for (const piece of sampleFinishingPieces) {
+      const message = sampleEnquiryMessage(piece.name);
+      expect(message).toContain(piece.name);
+      expect(message).toContain('not confirmed stock');
+      expect(message).toContain('confirmed prices');
+      expect(new URL(whatsappUrl(message)).pathname).toBe('/233537537908');
+    }
+  });
+  it('requires a real name for the WhatsApp updates request', () => {
+    expect(() => updatesMessage('   ')).toThrow('Please enter your name.');
+    expect(updatesMessage(' Ama ')).toContain('My name is Ama.');
+    expect(updatesMessage('Ama')).toContain('Please let me know how to join.');
+  });
   it('sends to the supplied Ghana WhatsApp number with an encoded reservation', () => {
     const message = reservationMessage(bag, details);
     const url = new URL(whatsappUrl(message));

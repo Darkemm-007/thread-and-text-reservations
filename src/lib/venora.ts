@@ -1,5 +1,18 @@
 export const WHATSAPP_NUMBER = "233537537908";
 export const WHATSAPP_DISPLAY = "0537537908";
+export const sampleFinishingPieces = [
+  { name: "The Aurelia Hoops", category: "Jewelry", description: "A sculptural hoop concept for an effortless finishing touch.", art: "hoops" },
+  { name: "The Celeste Pendant", category: "Jewelry", description: "A delicate pendant concept for everyday layering.", art: "pendant" },
+  { name: "The Siena Mini Bag", category: "Accessories", description: "A compact handbag concept to complement your favourite look.", art: "bag" },
+  { name: "The Mira Silk Scarf", category: "Accessories", description: "A softly draped scarf concept with a timeless feel.", art: "scarf" },
+] as const;
+export function sampleEnquiryMessage(name: string): string {
+  return `Hello House of Venora! I like the sample concept "${name}" shown on your website. I understand this is not confirmed stock. Please share similar available pieces, real photos and confirmed prices. Thank you!`;
+}
+export function updatesMessage(name: string): string {
+  if (!name.trim()) throw new Error("Please enter your name.");
+  return `Hello House of Venora! My name is ${name.trim()}. I'd like to receive style updates and new arrivals on WhatsApp. Please let me know how to join.`;
+}
 export type Product = { id: number; name: string; category: string; price: number; tag: string };
 export type BagLine = { productId: number; qty: number; size: string };
 export type ReservationDetails = { name: string; fulfilment: "Delivery" | "Pickup"; location: string; notes: string };

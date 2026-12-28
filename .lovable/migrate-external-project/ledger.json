@@ -39,14 +39,14 @@
     {
       "capability": "Jewelry and accessories",
       "source": "User request",
-      "outcome": "Matching collection enquiry displays; decorative illustrations, no invented stock or prices",
+      "outcome": "Clearly labelled fictional sample pieces with decorative illustrations, unconfirmed prices and customer-sent WhatsApp enquiries",
       "status": "verified",
-      "next_action": "Individual catalog items wait on owner-provided details"
+      "next_action": "Replace sample concepts with real inventory when the owner supplies details"
     },
     {
       "capability": "Recipient delivery verification",
       "source": "WhatsApp handoff",
-      "outcome": "Browser verified correct number and encoded message with intercepted external navigation; no live message sent",
+      "outcome": "Desktop, phone and current-screen browser checks passed for reservations, updates, contact and sample enquiries using intercepted external navigation; no live message sent",
       "status": "pending",
       "next_action": "Owner sends one test reservation and confirms receipt on 0537537908"
     }
